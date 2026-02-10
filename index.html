@@ -1,1180 +1,1321 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>William Belchior | Tech • Design • Media • Blockchain</title>
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Sans+3:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-    
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        :root {
-            --primary-bg: #0a0a0a;
-            --secondary-bg: #141414;
-            --card-bg: #1a1a1a;
-            --text-primary: #ffffff;
-            --text-secondary: #a0a0a0;
-            --accent-1: #00ffcc;
-            --accent-2: #ff3366;
-            --accent-3: #ffaa00;
-            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-            --shadow-glow: 0 0 40px rgba(0, 255, 204, 0.3);
-            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        
-        [data-theme="light"] {
-            --primary-bg: #ffffff;
-            --secondary-bg: #f8f8f8;
-            --card-bg: #ffffff;
-            --text-primary: #1a1a1a;
-            --text-secondary: #666666;
-            --shadow-glow: 0 0 40px rgba(102, 126, 234, 0.2);
-        }
-        
-        body {
-            font-family: 'Source Sans 3', sans-serif;
-            background: var(--primary-bg);
-            color: var(--text-primary);
-            overflow-x: hidden;
-            transition: var(--transition);
-        }
-        
-        /* Animated Background */
-        .background-animation {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            opacity: 0.15;
-        }
-        
-        .orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(80px);
-            animation: float 20s infinite ease-in-out;
-        }
-        
-        .orb-1 {
-            width: 500px;
-            height: 500px;
-            background: var(--gradient-1);
-            top: -10%;
-            left: -10%;
-            animation-delay: 0s;
-        }
-        
-        .orb-2 {
-            width: 400px;
-            height: 400px;
-            background: var(--gradient-2);
-            bottom: -10%;
-            right: -10%;
-            animation-delay: 5s;
-        }
-        
-        .orb-3 {
-            width: 350px;
-            height: 350px;
-            background: var(--gradient-3);
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            animation-delay: 10s;
-        }
-        
-        @keyframes float {
-            0%, 100% {
-                transform: translate(0, 0) scale(1);
-            }
-            33% {
-                transform: translate(30px, -30px) scale(1.1);
-            }
-            66% {
-                transform: translate(-20px, 20px) scale(0.9);
-            }
-        }
-        
-        /* Navigation */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            padding: 1.5rem 5%;
-            background: rgba(10, 10, 10, 0.9);
-            backdrop-filter: blur(20px);
-            z-index: 1000;
-            transition: var(--transition);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        
-        [data-theme="light"] nav {
-            background: rgba(255, 255, 255, 0.9);
-            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-        }
-        
-        nav .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
-        .logo {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.8rem;
-            font-weight: 900;
-            background: var(--gradient-1);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            letter-spacing: -1px;
-        }
-        
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            list-style: none;
-        }
-        
-        .nav-links a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-weight: 600;
-            transition: var(--transition);
-            position: relative;
-            font-size: 0.95rem;
-        }
-        
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--accent-1);
-            transition: var(--transition);
-        }
-        
-        .nav-links a:hover {
-            color: var(--text-primary);
-        }
-        
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-        
-        .theme-toggle {
-            background: var(--card-bg);
-            border: 2px solid var(--text-secondary);
-            color: var(--text-primary);
-            padding: 0.5rem 1.5rem;
-            border-radius: 50px;
-            cursor: pointer;
-            font-weight: 600;
-            transition: var(--transition);
-            font-size: 0.9rem;
-        }
-        
-        .theme-toggle:hover {
-            border-color: var(--accent-1);
-            transform: scale(1.05);
-        }
-        
-        /* Hero Section */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 8rem 5% 4rem;
-        }
-        
-        .hero-content h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(3rem, 8vw, 7rem);
-            font-weight: 900;
-            line-height: 1.1;
-            margin-bottom: 1rem;
-            background: var(--gradient-1);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: fadeInUp 1s ease-out;
-        }
-        
-        .hero-content .subtitle {
-            font-size: clamp(1.2rem, 3vw, 2rem);
-            color: var(--text-secondary);
-            margin-bottom: 2rem;
-            animation: fadeInUp 1s ease-out 0.2s backwards;
-        }
-        
-        .hero-content .description {
-            font-size: 1.2rem;
-            color: var(--text-secondary);
-            max-width: 800px;
-            margin: 0 auto 3rem;
-            line-height: 1.8;
-            animation: fadeInUp 1s ease-out 0.4s backwards;
-        }
-        
-        .cta-buttons {
-            display: flex;
-            gap: 1.5rem;
-            justify-content: center;
-            flex-wrap: wrap;
-            animation: fadeInUp 1s ease-out 0.6s backwards;
-        }
-        
-        .btn {
-            padding: 1rem 2.5rem;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1.1rem;
-            transition: var(--transition);
-            cursor: pointer;
-            border: none;
-            display: inline-block;
-        }
-        
-        .btn-primary {
-            background: var(--gradient-1);
-            color: white;
-            box-shadow: var(--shadow-glow);
-        }
-        
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.5);
-        }
-        
-        .btn-secondary {
-            background: transparent;
-            color: var(--text-primary);
-            border: 2px solid var(--accent-1);
-        }
-        
-        .btn-secondary:hover {
-            background: var(--accent-1);
-            color: var(--primary-bg);
-            transform: translateY(-3px);
-        }
-        
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        
-        /* Section Styles */
-        section {
-            padding: 6rem 5%;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-        
-        .section-title {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(2.5rem, 5vw, 4rem);
-            font-weight: 900;
-            margin-bottom: 1rem;
-            text-align: center;
-        }
-        
-        .section-subtitle {
-            text-align: center;
-            color: var(--text-secondary);
-            font-size: 1.2rem;
-            margin-bottom: 4rem;
-            max-width: 700px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-        
-        /* Services Grid */
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-        
-        .service-card {
-            background: var(--card-bg);
-            border-radius: 20px;
-            padding: 2.5rem;
-            transition: var(--transition);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            position: relative;
-            overflow: hidden;
-        }
-        
-        [data-theme="light"] .service-card {
-            border: 1px solid rgba(0, 0, 0, 0.1);
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
-        }
-        
-        .service-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 5px;
-            background: var(--gradient-1);
-            transform: scaleX(0);
-            transition: var(--transition);
-            transform-origin: left;
-        }
-        
-        .service-card:hover {
-            transform: translateY(-10px);
-            box-shadow: var(--shadow-glow);
-        }
-        
-        .service-card:hover::before {
-            transform: scaleX(1);
-        }
-        
-        .service-icon {
-            font-size: 3rem;
-            margin-bottom: 1.5rem;
-        }
-        
-        .service-card h3 {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.8rem;
-            margin-bottom: 1rem;
-            color: var(--text-primary);
-        }
-        
-        .service-card p {
-            color: var(--text-secondary);
-            line-height: 1.8;
-            margin-bottom: 1.5rem;
-        }
-        
-        .service-list {
-            list-style: none;
-            padding: 0;
-        }
-        
-        .service-list li {
-            color: var(--text-secondary);
-            padding: 0.5rem 0;
-            padding-left: 1.5rem;
-            position: relative;
-        }
-        
-        .service-list li::before {
-            content: '→';
-            position: absolute;
-            left: 0;
-            color: var(--accent-1);
-            font-weight: bold;
-        }
-        
-        /* Skills Section */
-        .skills-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-        
-        .skill-category {
-            background: var(--card-bg);
-            border-radius: 15px;
-            padding: 2rem;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            transition: var(--transition);
-        }
-        
-        .skill-category:hover {
-            transform: translateY(-5px);
-            box-shadow: var(--shadow-glow);
-        }
-        
-        [data-theme="light"] .skill-category {
-            border: 1px solid rgba(0, 0, 0, 0.1);
-        }
-        
-        .skill-category h3 {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.5rem;
-            margin-bottom: 1.5rem;
-            color: var(--accent-1);
-        }
-        
-        .skill-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.8rem;
-        }
-        
-        .skill-tag {
-            background: var(--secondary-bg);
-            padding: 0.5rem 1rem;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            color: var(--text-secondary);
-            transition: var(--transition);
-        }
-        
-        .skill-tag:hover {
-            background: var(--accent-1);
-            color: var(--primary-bg);
-            transform: scale(1.05);
-        }
-        
-        /* Timeline */
-        .timeline {
-            position: relative;
-            padding: 3rem 0;
-        }
-        
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 2px;
-            height: 100%;
-            background: var(--gradient-1);
-        }
-        
-        .timeline-item {
-            margin-bottom: 3rem;
-            position: relative;
-        }
-        
-        .timeline-item:nth-child(odd) {
-            padding-right: 52%;
-            text-align: right;
-        }
-        
-        .timeline-item:nth-child(even) {
-            padding-left: 52%;
-        }
-        
-        .timeline-content {
-            background: var(--card-bg);
-            padding: 2rem;
-            border-radius: 15px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            transition: var(--transition);
-        }
-        
-        .timeline-content:hover {
-            transform: scale(1.02);
-            box-shadow: var(--shadow-glow);
-        }
-        
-        .timeline-dot {
-            position: absolute;
-            top: 1rem;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 20px;
-            height: 20px;
-            background: var(--accent-1);
-            border-radius: 50%;
-            border: 3px solid var(--primary-bg);
-            z-index: 1;
-        }
-        
-        .timeline-date {
-            font-family: 'JetBrains Mono', monospace;
-            color: var(--accent-1);
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-            font-size: 0.9rem;
-        }
-        
-        .timeline-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.5rem;
-            margin-bottom: 0.5rem;
-        }
-        
-        .timeline-company {
-            color: var(--text-secondary);
-            margin-bottom: 1rem;
-            font-weight: 600;
-        }
-        
-        /* Contact Section */
-        .contact-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-        
-        .contact-card {
-            background: var(--card-bg);
-            padding: 2rem;
-            border-radius: 15px;
-            text-align: center;
-            transition: var(--transition);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        
-        .contact-card:hover {
-            transform: translateY(-10px);
-            box-shadow: var(--shadow-glow);
-        }
-        
-        .contact-icon {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-        }
-        
-        .contact-card h3 {
-            font-size: 1.3rem;
-            margin-bottom: 0.5rem;
-        }
-        
-        .contact-card a {
-            color: var(--accent-1);
-            text-decoration: none;
-            word-break: break-all;
-            transition: var(--transition);
-        }
-        
-        .contact-card a:hover {
-            color: var(--accent-2);
-        }
-        
-        /* Footer */
-        footer {
-            background: var(--secondary-bg);
-            padding: 3rem 5%;
-            text-align: center;
-            margin-top: 6rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        
-        [data-theme="light"] footer {
-            border-top: 1px solid rgba(0, 0, 0, 0.1);
-        }
-        
-        .social-links {
-            display: flex;
-            gap: 1.5rem;
-            justify-content: center;
-            margin-bottom: 2rem;
-        }
-        
-        .social-links a {
-            width: 50px;
-            height: 50px;
-            background: var(--card-bg);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-primary);
-            text-decoration: none;
-            transition: var(--transition);
-            font-size: 1.5rem;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        
-        .social-links a:hover {
-            background: var(--accent-1);
-            color: var(--primary-bg);
-            transform: translateY(-5px);
-            border-color: var(--accent-1);
-        }
-        
-        /* Responsive */
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-            }
-            
-            nav .container {
-                justify-content: space-between;
-            }
-            
-            .timeline::before {
-                left: 20px;
-            }
-            
-            .timeline-item:nth-child(odd),
-            .timeline-item:nth-child(even) {
-                padding-right: 0;
-                padding-left: 60px;
-                text-align: left;
-            }
-            
-            .timeline-dot {
-                left: 20px;
-                transform: translateX(0);
-            }
-            
-            .services-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .skills-container {
-                grid-template-columns: 1fr;
-            }
-        }
-        
-        /* Scroll Reveal Animation */
-        .reveal {
-            opacity: 0;
-            transform: translateY(50px);
-            transition: all 0.8s ease-out;
-        }
-        
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WILLIAM BELCHIOR // IT · DESIGN · MEDIA · BLOCKCHAIN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Share+Tech+Mono&family=Barlow+Condensed:wght@300;400;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   WIPEOUT PURE — RETRO-FUTURIST THEME
+   Primary: Deep Navy #050D1A / #0A1628
+   Accent: Ice Blue #4BA3C7 / #7EC8E3 / #B0DFF0
+   Edge: Near-white #E8F4FF
+   Dark Alt: #020810
+   ============================================================ */
 
-        /* Mobile Menu Toggle */
-        .mobile-menu-toggle {
-            display: none;
-            background: none;
-            border: none;
-            color: var(--text-primary);
-            font-size: 1.5rem;
-            cursor: pointer;
-        }
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
 
-        @media (max-width: 768px) {
-            .mobile-menu-toggle {
-                display: block;
-            }
-        }
-    </style>
+:root {
+  --bg-void:     #020810;
+  --bg-deep:     #050D1A;
+  --bg-mid:      #0A1628;
+  --bg-panel:    #0D1E35;
+  --bg-card:     #101F38;
+  --line-dim:    rgba(75,163,199,0.15);
+  --line-mid:    rgba(75,163,199,0.35);
+  --line-bright: rgba(75,163,199,0.7);
+  --ice-dim:     #2A6A8A;
+  --ice-mid:     #4BA3C7;
+  --ice-bright:  #7EC8E3;
+  --ice-pure:    #B0DFF0;
+  --ice-white:   #E8F4FF;
+  --text-body:   #7EC8E3;
+  --text-head:   #B0DFF0;
+  --text-bright: #E8F4FF;
+  --text-muted:  #3A7A9A;
+  --accent-hot:  #00E5FF;
+  --accent-warn: #FFB300;
+  --glow-soft:   0 0 20px rgba(75,163,199,0.25);
+  --glow-mid:    0 0 40px rgba(75,163,199,0.45);
+  --glow-hot:    0 0 60px rgba(0,229,255,0.5);
+  --font-hud:    'Orbitron', monospace;
+  --font-mono:   'Share Tech Mono', monospace;
+  --font-cond:   'Barlow Condensed', sans-serif;
+  --font-body:   'Barlow', sans-serif;
+  --scanline: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.08) 2px,
+    rgba(0,0,0,0.08) 4px
+  );
+}
+
+[data-theme="light"] {
+  --bg-void:     #D6EAF8;
+  --bg-deep:     #E1EFF8;
+  --bg-mid:      #EBF5FB;
+  --bg-panel:    #F0F8FF;
+  --bg-card:     #FAFEFF;
+  --line-dim:    rgba(15,82,130,0.12);
+  --line-mid:    rgba(15,82,130,0.28);
+  --line-bright: rgba(15,82,130,0.55);
+  --ice-dim:     #5B9EC9;
+  --ice-mid:     #0F5282;
+  --ice-bright:  #0A3E66;
+  --ice-pure:    #072B4A;
+  --ice-white:   #041825;
+  --text-body:   #0F5282;
+  --text-head:   #0A3E66;
+  --text-bright: #041825;
+  --text-muted:  #5B9EC9;
+  --accent-hot:  #0070B8;
+  --accent-warn: #CC6600;
+  --glow-soft:   0 0 20px rgba(15,82,130,0.15);
+  --glow-mid:    0 0 40px rgba(15,82,130,0.25);
+  --glow-hot:    0 0 60px rgba(0,112,184,0.3);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-void);
+  color: var(--text-body);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ── CUSTOM CURSOR ── */
+.cursor {
+  position: fixed; top:0; left:0;
+  width:12px; height:12px;
+  background: var(--accent-hot);
+  clip-path: polygon(50% 0%,100% 50%,50% 100%,0% 50%);
+  pointer-events: none; z-index: 9999;
+  transform: translate(-50%,-50%);
+  transition: transform 0.1s, background 0.2s;
+  box-shadow: var(--glow-hot);
+}
+.cursor-ring {
+  position: fixed; top:0; left:0;
+  width:32px; height:32px;
+  border:1px solid var(--ice-mid);
+  border-radius:50%;
+  pointer-events: none; z-index:9998;
+  transform: translate(-50%,-50%);
+  transition: transform 0.15s ease-out, width 0.2s, height 0.2s, border-color 0.2s;
+}
+body:hover .cursor { transform: translate(-50%,-50%) rotate(45deg); }
+
+/* ── SCANLINE OVERLAY ── */
+body::before {
+  content:'';
+  position:fixed; top:0; left:0; width:100%; height:100%;
+  background: var(--scanline);
+  pointer-events:none; z-index:9990; opacity:0.4;
+}
+
+/* ── GRID BACKGROUND ── */
+.grid-bg {
+  position: fixed; top:0; left:0; width:100%; height:100%;
+  pointer-events:none; z-index:0;
+  background-image:
+    linear-gradient(var(--line-dim) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line-dim) 1px, transparent 1px);
+  background-size: 60px 60px;
+  perspective: 800px;
+}
+.grid-bg::after {
+  content:'';
+  position:absolute; bottom:0; left:0; width:100%; height:50%;
+  background: linear-gradient(to top, var(--bg-void) 30%, transparent);
+}
+
+/* ── NAV ── */
+nav {
+  position:fixed; top:0; width:100%;
+  padding: 0 5%; height:64px;
+  display:flex; align-items:center; justify-content:space-between;
+  background: rgba(2,8,16,0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line-mid);
+  z-index:1000;
+  transition: background 0.3s;
+}
+[data-theme="light"] nav { background: rgba(214,234,248,0.9); }
+
+.nav-logo {
+  font-family: var(--font-hud);
+  font-size: 1.1rem; font-weight:700;
+  color: var(--ice-bright);
+  letter-spacing:0.15em;
+  text-decoration:none;
+  display:flex; align-items:center; gap:0.5rem;
+}
+.nav-logo-bracket { color: var(--accent-hot); font-size:1.4rem; line-height:1; }
+
+.nav-links {
+  display:flex; gap:2rem; list-style:none;
+}
+.nav-links a {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-decoration:none;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  transition: color 0.2s, text-shadow 0.2s;
+  position:relative;
+}
+.nav-links a::before { content:'//'; margin-right:0.3em; color:var(--line-bright); }
+.nav-links a:hover {
+  color: var(--ice-bright);
+  text-shadow: 0 0 12px var(--ice-mid);
+}
+
+.nav-right { display:flex; align-items:center; gap:1rem; }
+
+.theme-btn {
+  font-family: var(--font-mono);
+  font-size:0.7rem;
+  background: transparent;
+  border: 1px solid var(--line-mid);
+  color: var(--text-muted);
+  padding: 0.4rem 1rem;
+  cursor:pointer;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  transition: all 0.2s;
+  clip-path: polygon(8px 0%,100% 0%,100% calc(100% - 8px),calc(100% - 8px) 100%,0% 100%,0% 8px);
+}
+.theme-btn:hover {
+  border-color: var(--accent-hot);
+  color: var(--accent-hot);
+  box-shadow: var(--glow-soft);
+}
+
+.status-dot {
+  width:8px; height:8px;
+  background: #00FF88;
+  border-radius:50%;
+  box-shadow: 0 0 8px #00FF88;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse { 0%,100%{ opacity:1; } 50%{ opacity:0.3; } }
+
+/* ── HERO ── */
+.hero {
+  position:relative; z-index:1;
+  min-height:100vh;
+  display:flex; align-items:center; justify-content:center;
+  padding: 80px 5% 4rem;
+  overflow:hidden;
+}
+
+.hero-grid-lines {
+  position:absolute; top:0; left:0; width:100%; height:100%;
+  pointer-events:none;
+  background:
+    linear-gradient(90deg, transparent 49.9%, var(--line-dim) 50%, transparent 50.1%) 0 0 / 120px 100%,
+    linear-gradient(transparent 49.9%, var(--line-dim) 50%, transparent 50.1%) 0 0 / 100% 120px;
+}
+
+.hero-content {
+  text-align:center;
+  max-width:1000px;
+  position:relative;
+}
+
+.hero-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent-hot);
+  letter-spacing:0.3em;
+  text-transform:uppercase;
+  margin-bottom:1.5rem;
+  opacity:0;
+  animation: fadeUp 0.8s 0.2s ease forwards;
+}
+
+.hero-name {
+  font-family: var(--font-hud);
+  font-size: clamp(3rem, 9vw, 7.5rem);
+  font-weight:900;
+  line-height:0.92;
+  letter-spacing:-0.02em;
+  color: var(--ice-pure);
+  text-shadow: 0 0 80px rgba(75,163,199,0.4), 0 0 20px rgba(75,163,199,0.3);
+  opacity:0;
+  animation: fadeUp 1s 0.4s ease forwards;
+  position:relative;
+}
+.hero-name::after {
+  content: attr(data-text);
+  position:absolute; top:0; left:0; width:100%;
+  color: var(--accent-hot);
+  clip-path: polygon(0 30%, 100% 30%, 100% 45%, 0 45%);
+  opacity:0.06;
+  animation: glitch 8s infinite;
+}
+@keyframes glitch {
+  0%,94%,100% { transform:translateX(0); opacity:0.06; }
+  95% { transform:translateX(-3px); opacity:0.3; }
+  97% { transform:translateX(3px); opacity:0.3; }
+  99% { transform:translateX(-2px); opacity:0.06; }
+}
+
+.hero-title-row {
+  display:flex; align-items:center; justify-content:center; gap:1.5rem;
+  margin: 1.2rem 0;
+  opacity:0; animation: fadeUp 1s 0.6s ease forwards;
+}
+.hero-divider { width:40px; height:1px; background: var(--ice-mid); }
+.hero-subtitle {
+  font-family: var(--font-cond);
+  font-size: clamp(1rem, 2.5vw, 1.6rem);
+  font-weight:300;
+  color: var(--ice-mid);
+  letter-spacing:0.35em;
+  text-transform:uppercase;
+}
+
+.hero-desc {
+  font-family: var(--font-body);
+  font-size:1.05rem; line-height:1.75;
+  color: var(--text-muted);
+  max-width:640px; margin: 1.5rem auto 2.5rem;
+  opacity:0; animation: fadeUp 1s 0.8s ease forwards;
+}
+
+.hero-badges {
+  display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;
+  margin-bottom:3rem;
+  opacity:0; animation: fadeUp 1s 1s ease forwards;
+}
+.badge {
+  font-family: var(--font-mono);
+  font-size:0.68rem;
+  color: var(--ice-mid);
+  border:1px solid var(--line-mid);
+  padding: 0.35rem 0.9rem;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  clip-path: polygon(6px 0%,100% 0%,100% calc(100% - 6px),calc(100% - 6px) 100%,0% 100%,0% 6px);
+  transition: all 0.2s;
+}
+.badge:hover {
+  border-color: var(--accent-hot);
+  color: var(--accent-hot);
+  box-shadow: var(--glow-soft);
+}
+
+.hero-cta {
+  display:flex; gap:1.5rem; justify-content:center; flex-wrap:wrap;
+  opacity:0; animation: fadeUp 1s 1.2s ease forwards;
+}
+.btn-primary {
+  font-family: var(--font-hud); font-size:0.75rem; font-weight:700;
+  letter-spacing:0.2em; text-transform:uppercase; text-decoration:none;
+  color: var(--bg-void);
+  background: var(--ice-bright);
+  padding: 0.9rem 2.5rem;
+  clip-path: polygon(10px 0%,100% 0%,100% calc(100% - 10px),calc(100% - 10px) 100%,0% 100%,0% 10px);
+  transition: all 0.25s;
+  box-shadow: var(--glow-mid);
+}
+.btn-primary:hover { background: var(--accent-hot); box-shadow: var(--glow-hot); transform:translateY(-2px); }
+.btn-outline {
+  font-family: var(--font-hud); font-size:0.75rem; font-weight:700;
+  letter-spacing:0.2em; text-transform:uppercase; text-decoration:none;
+  color: var(--ice-mid);
+  background: transparent;
+  border: 1px solid var(--ice-mid);
+  padding: 0.9rem 2.5rem;
+  clip-path: polygon(10px 0%,100% 0%,100% calc(100% - 10px),calc(100% - 10px) 100%,0% 100%,0% 10px);
+  transition: all 0.25s;
+}
+.btn-outline:hover { border-color:var(--accent-hot); color:var(--accent-hot); box-shadow:var(--glow-soft); transform:translateY(-2px); }
+
+.scroll-indicator {
+  position:absolute; bottom:2rem; left:50%; transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:0.5rem;
+  font-family:var(--font-mono); font-size:0.65rem; color:var(--text-muted);
+  letter-spacing:0.2em;
+  opacity:0; animation: fadeUp 1s 1.8s ease forwards;
+}
+.scroll-line { width:1px; height:40px; background: linear-gradient(to bottom, var(--ice-mid), transparent); animation: scrollAnim 2s infinite; }
+@keyframes scrollAnim { 0%{ transform:scaleY(0); transform-origin:top; } 50%{ transform:scaleY(1); transform-origin:top; } 51%{ transform:scaleY(1); transform-origin:bottom; } 100%{ transform:scaleY(0); transform-origin:bottom; } }
+
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(24px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+/* ── SECTION BASE ── */
+.section {
+  position:relative; z-index:1;
+  padding: 7rem 5%;
+  max-width:1440px; margin:0 auto;
+}
+.section-full {
+  position:relative; z-index:1;
+  padding: 7rem 5%;
+}
+
+.section-header {
+  display:flex; align-items:center; gap:1.5rem;
+  margin-bottom:4rem;
+}
+.section-num {
+  font-family:var(--font-mono); font-size:0.7rem;
+  color: var(--accent-hot); letter-spacing:0.2em;
+  padding:0.3rem 0.7rem; border:1px solid var(--accent-hot);
+  clip-path: polygon(4px 0%,100% 0%,100% calc(100% - 4px),calc(100% - 4px) 100%,0% 100%,0% 4px);
+}
+.section-title {
+  font-family:var(--font-hud); font-size: clamp(1.6rem,3.5vw,2.8rem);
+  font-weight:700; color: var(--text-head); letter-spacing:0.05em;
+  text-transform:uppercase;
+}
+.section-line { flex:1; height:1px; background:linear-gradient(to right, var(--line-mid), transparent); }
+
+/* ── ABOUT ── */
+.about-grid {
+  display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start;
+}
+.about-bio {
+  font-size:1rem; line-height:1.85; color:var(--text-body);
+  border-left: 2px solid var(--ice-dim); padding-left:1.5rem;
+}
+.about-bio p+p { margin-top:1.2rem; }
+.about-bio strong { color:var(--ice-bright); font-family:var(--font-cond); font-weight:600; font-size:1.05em; }
+
+.about-stats {
+  display:grid; grid-template-columns:1fr 1fr; gap:1.5rem;
+}
+.stat-card {
+  background: var(--bg-panel);
+  border:1px solid var(--line-mid);
+  padding:1.5rem;
+  clip-path: polygon(12px 0%,100% 0%,100% calc(100% - 12px),calc(100% - 12px) 100%,0% 100%,0% 12px);
+  transition: all 0.25s;
+  position:relative; overflow:hidden;
+}
+.stat-card::before {
+  content:''; position:absolute; top:0; left:0; width:3px; height:100%;
+  background: linear-gradient(to bottom, var(--accent-hot), var(--ice-dim));
+  opacity:0; transition:opacity 0.25s;
+}
+.stat-card:hover { border-color:var(--ice-mid); box-shadow:var(--glow-soft); }
+.stat-card:hover::before { opacity:1; }
+.stat-num { font-family:var(--font-hud); font-size:2.5rem; font-weight:700; color:var(--accent-hot); line-height:1; }
+.stat-label { font-family:var(--font-mono); font-size:0.65rem; color:var(--text-muted); letter-spacing:0.2em; text-transform:uppercase; margin-top:0.4rem; }
+
+/* ── SERVICES ── */
+.services-grid {
+  display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));
+  gap:1.5rem;
+}
+.service-card {
+  background: var(--bg-panel);
+  border:1px solid var(--line-dim);
+  padding:2rem;
+  clip-path: polygon(16px 0%,100% 0%,100% calc(100% - 16px),calc(100% - 16px) 100%,0% 100%,0% 16px);
+  transition: all 0.3s;
+  position:relative; overflow:hidden;
+}
+.service-card::after {
+  content:''; position:absolute; top:0; left:0; width:100%; height:1px;
+  background: linear-gradient(90deg, transparent, var(--ice-mid), transparent);
+  transform:scaleX(0); transition: transform 0.4s;
+}
+.service-card:hover { border-color:var(--ice-dim); transform:translateY(-4px); box-shadow: var(--glow-soft); }
+.service-card:hover::after { transform:scaleX(1); }
+.service-icon { font-size:2rem; margin-bottom:1rem; }
+.service-name {
+  font-family:var(--font-hud); font-size:0.9rem; font-weight:700;
+  color:var(--ice-pure); letter-spacing:0.08em; text-transform:uppercase;
+  margin-bottom:0.6rem;
+}
+.service-desc { font-size:0.88rem; line-height:1.7; color:var(--text-muted); margin-bottom:1.2rem; }
+.service-list { list-style:none; }
+.service-list li {
+  font-family:var(--font-mono); font-size:0.72rem; color:var(--text-body);
+  padding:0.3rem 0; padding-left:1.2rem; position:relative; border-bottom:1px solid var(--line-dim);
+}
+.service-list li:last-child { border-bottom:none; }
+.service-list li::before { content:'▹'; position:absolute; left:0; color:var(--accent-hot); }
+
+/* ── SKILLS ── */
+.skills-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1.5rem; }
+.skill-block {
+  background:var(--bg-panel); border:1px solid var(--line-dim);
+  padding:1.8rem;
+  clip-path: polygon(12px 0%,100% 0%,100% calc(100% - 12px),calc(100% - 12px) 100%,0% 100%,0% 12px);
+}
+.skill-block-title {
+  font-family:var(--font-hud); font-size:0.72rem; font-weight:700;
+  color:var(--accent-hot); letter-spacing:0.2em; text-transform:uppercase;
+  margin-bottom:1.2rem; padding-bottom:0.6rem;
+  border-bottom:1px solid var(--line-mid);
+}
+.tags { display:flex; flex-wrap:wrap; gap:0.5rem; }
+.tag {
+  font-family:var(--font-mono); font-size:0.67rem;
+  color:var(--text-body); background:var(--bg-card);
+  border:1px solid var(--line-dim);
+  padding:0.3rem 0.7rem; letter-spacing:0.08em;
+  clip-path: polygon(4px 0%,100% 0%,100% calc(100% - 4px),calc(100% - 4px) 100%,0% 100%,0% 4px);
+  transition:all 0.2s;
+}
+.tag:hover { border-color:var(--ice-mid); color:var(--ice-bright); box-shadow:var(--glow-soft); }
+
+/* ── EXPERIENCE TIMELINE ── */
+.timeline { position:relative; padding-left:3rem; }
+.timeline::before {
+  content:''; position:absolute; left:1rem; top:0; width:1px; height:100%;
+  background: linear-gradient(to bottom, var(--accent-hot), var(--ice-dim), transparent);
+}
+.timeline-item { position:relative; margin-bottom:3rem; opacity:0; transform:translateX(-16px); transition: all 0.6s ease; }
+.timeline-item.visible { opacity:1; transform:translateX(0); }
+.timeline-dot {
+  position:absolute; left:-2.4rem; top:0.4rem;
+  width:14px; height:14px;
+  background:var(--bg-void); border:2px solid var(--accent-hot);
+  clip-path: polygon(50% 0%,100% 50%,50% 100%,0% 50%);
+  box-shadow:0 0 8px var(--accent-hot);
+}
+.timeline-date {
+  font-family:var(--font-mono); font-size:0.68rem;
+  color:var(--accent-hot); letter-spacing:0.2em; margin-bottom:0.4rem;
+}
+.timeline-role {
+  font-family:var(--font-hud); font-size:1rem; font-weight:700;
+  color:var(--text-head); letter-spacing:0.04em; margin-bottom:0.2rem;
+}
+.timeline-company { font-family:var(--font-cond); font-size:0.9rem; color:var(--ice-mid); font-weight:600; margin-bottom:0.8rem; }
+.timeline-desc { font-size:0.88rem; line-height:1.75; color:var(--text-muted); border-left:1px solid var(--line-mid); padding-left:1rem; }
+
+/* ── EDUCATION ── */
+.edu-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.5rem; }
+.edu-card {
+  background:var(--bg-panel); border:1px solid var(--line-dim);
+  padding:1.8rem;
+  clip-path: polygon(12px 0%,100% 0%,100% calc(100% - 12px),calc(100% - 12px) 100%,0% 100%,0% 12px);
+  transition:all 0.25s;
+}
+.edu-card:hover { border-color:var(--ice-dim); transform:translateY(-3px); box-shadow:var(--glow-soft); }
+.edu-year { font-family:var(--font-mono); font-size:0.66rem; color:var(--accent-hot); letter-spacing:0.2em; margin-bottom:0.5rem; }
+.edu-title { font-family:var(--font-hud); font-size:0.85rem; font-weight:700; color:var(--text-head); margin-bottom:0.3rem; }
+.edu-inst { font-family:var(--font-cond); font-size:0.88rem; color:var(--ice-mid); }
+
+/* ── LANGUAGES ── */
+.lang-grid { display:flex; gap:1.5rem; flex-wrap:wrap; }
+.lang-card {
+  background:var(--bg-panel); border:1px solid var(--line-dim);
+  padding:1.5rem 2rem; flex:1; min-width:160px; text-align:center;
+  clip-path: polygon(10px 0%,100% 0%,100% calc(100% - 10px),calc(100% - 10px) 100%,0% 100%,0% 10px);
+  transition:all 0.25s;
+}
+.lang-card:hover { border-color:var(--ice-mid); box-shadow:var(--glow-soft); }
+.lang-name { font-family:var(--font-hud); font-size:0.9rem; color:var(--text-head); letter-spacing:0.1em; margin-bottom:0.4rem; }
+.lang-level { font-family:var(--font-mono); font-size:0.7rem; color:var(--accent-hot); letter-spacing:0.15em; }
+.lang-bar { height:3px; background:var(--bg-mid); margin-top:0.8rem; overflow:hidden; }
+.lang-fill { height:100%; background:linear-gradient(to right, var(--accent-hot), var(--ice-bright)); transition:width 1s ease; }
+
+/* ── CONTACT ── */
+.contact-layout { display:grid; grid-template-columns:1fr 1fr; gap:4rem; }
+.contact-info { display:flex; flex-direction:column; gap:1.5rem; }
+.contact-item {
+  display:flex; align-items:flex-start; gap:1rem;
+  background:var(--bg-panel); border:1px solid var(--line-dim);
+  padding:1.5rem;
+  clip-path: polygon(10px 0%,100% 0%,100% calc(100% - 10px),calc(100% - 10px) 100%,0% 100%,0% 10px);
+  transition:all 0.25s;
+}
+.contact-item:hover { border-color:var(--ice-dim); box-shadow:var(--glow-soft); }
+.contact-item-icon { font-size:1.5rem; flex-shrink:0; }
+.contact-item-label { font-family:var(--font-mono); font-size:0.65rem; color:var(--accent-hot); letter-spacing:0.2em; text-transform:uppercase; margin-bottom:0.3rem; }
+.contact-item-value { font-family:var(--font-cond); font-size:1rem; color:var(--text-head); }
+.contact-item a { color:var(--ice-bright); text-decoration:none; transition:color 0.2s; }
+.contact-item a:hover { color:var(--accent-hot); }
+
+.channels-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.channel-card {
+  background:var(--bg-panel); border:1px solid var(--line-dim);
+  padding:1rem 1.2rem;
+  clip-path: polygon(8px 0%,100% 0%,100% calc(100% - 8px),calc(100% - 8px) 100%,0% 100%,0% 8px);
+  transition:all 0.2s; text-decoration:none;
+  display:block;
+}
+.channel-card:hover { border-color:var(--ice-mid); transform:translateY(-2px); box-shadow:var(--glow-soft); }
+.channel-type { font-family:var(--font-mono); font-size:0.6rem; color:var(--accent-hot); letter-spacing:0.2em; margin-bottom:0.2rem; }
+.channel-name { font-family:var(--font-cond); font-size:0.92rem; color:var(--text-head); font-weight:600; }
+
+/* ── FOOTER ── */
+footer {
+  position:relative; z-index:1;
+  border-top: 1px solid var(--line-mid);
+  padding: 3rem 5%;
+  background: var(--bg-deep);
+  display:flex; flex-direction:column; align-items:center; gap:1.5rem;
+}
+.footer-logo { font-family:var(--font-hud); font-size:1.2rem; font-weight:700; color:var(--ice-mid); letter-spacing:0.15em; }
+.footer-links { display:flex; gap:2rem; flex-wrap:wrap; justify-content:center; }
+.footer-links a { font-family:var(--font-mono); font-size:0.68rem; color:var(--text-muted); text-decoration:none; letter-spacing:0.1em; transition:color 0.2s; }
+.footer-links a:hover { color:var(--accent-hot); }
+.footer-copy { font-family:var(--font-mono); font-size:0.65rem; color:var(--text-muted); letter-spacing:0.08em; }
+
+/* ── SEPARATOR ── */
+.hud-sep {
+  display:flex; align-items:center; gap:1rem;
+  padding: 2rem 5%; max-width:1440px; margin:0 auto;
+  opacity:0.4;
+}
+.hud-sep-line { flex:1; height:1px; background:linear-gradient(to right, transparent, var(--ice-dim), transparent); }
+.hud-sep-label { font-family:var(--font-mono); font-size:0.6rem; color:var(--ice-mid); letter-spacing:0.25em; text-transform:uppercase; white-space:nowrap; }
+
+/* ── REVEAL ANIMATION ── */
+.reveal { opacity:0; transform:translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+
+/* ── SECTION BACKGROUNDS ── */
+.bg-alt { background: var(--bg-deep); }
+.bg-alt2 { background: var(--bg-mid); }
+
+/* ── RESPONSIVE ── */
+@media (max-width:960px) {
+  .about-grid { grid-template-columns:1fr; }
+  .contact-layout { grid-template-columns:1fr; }
+  .nav-links { display:none; }
+}
+@media (max-width:640px) {
+  .about-stats { grid-template-columns:1fr 1fr; }
+  .hero-name { font-size:3rem; }
+  .channels-grid { grid-template-columns:1fr; }
+}
+
+/* ── HUD CORNER DECORATIONS ── */
+.hud-corner {
+  position:fixed; pointer-events:none; z-index:999;
+  width:30px; height:30px;
+}
+.hud-corner::before, .hud-corner::after {
+  content:''; position:absolute;
+  background:var(--ice-mid); opacity:0.6;
+}
+.hud-corner::before { width:100%; height:1px; }
+.hud-corner::after { width:1px; height:100%; }
+.hud-tl { top:68px; left:0; }
+.hud-tr { top:68px; right:0; transform-origin:right; }
+.hud-tr::before { right:0; }
+.hud-tr::after { right:0; }
+.hud-bl { bottom:0; left:0; }
+.hud-bl::before { bottom:0; }
+.hud-bl::after { bottom:0; }
+.hud-br { bottom:0; right:0; }
+.hud-br::before { bottom:0; right:0; }
+.hud-br::after { bottom:0; right:0; }
+
+/* ── PROGRESS BAR ── */
+.progress-bar {
+  position:fixed; top:64px; left:0; height:2px;
+  background: linear-gradient(to right, var(--accent-hot), var(--ice-bright));
+  z-index:999; width:0%; transition:width 0.1s;
+  box-shadow: 0 0 6px var(--accent-hot);
+}
+</style>
 </head>
 <body>
-    <!-- Background Animation -->
-    <div class="background-animation">
-        <div class="orb orb-1"></div>
-        <div class="orb orb-2"></div>
-        <div class="orb orb-3"></div>
+
+<!-- HUD Elements -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="grid-bg"></div>
+<div class="hud-corner hud-tl"></div>
+<div class="hud-corner hud-tr"></div>
+<div class="hud-corner hud-bl"></div>
+<div class="hud-corner hud-br"></div>
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#home" class="nav-logo">
+    <span class="nav-logo-bracket">[</span>WB<span class="nav-logo-bracket">]</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="status-dot"></div>
+    <button class="theme-btn" onclick="toggleTheme()">⬡ MODE</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid-lines"></div>
+  <div class="hero-content">
+    <p class="hero-tag">// TRANSMISSION INCOMING · ALGARVE · PORTUGAL · 2026</p>
+    <h1 class="hero-name" data-text="WILLIAM BELCHIOR">WILLIAM BELCHIOR</h1>
+    <div class="hero-title-row">
+      <div class="hero-divider"></div>
+      <p class="hero-subtitle">IT · DESIGN · MEDIA · BLOCKCHAIN</p>
+      <div class="hero-divider"></div>
     </div>
-    
-    <!-- Navigation -->
-    <nav>
-        <div class="container">
-            <div class="logo">WB.</div>
-            <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#services">Services</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-            <button class="theme-toggle" onclick="toggleTheme()">🌓 Theme</button>
-        </div>
-    </nav>
-    
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-        <div class="hero-content">
-            <h1>William Belchior</h1>
-            <p class="subtitle">IT • Design • Media • Blockchain</p>
-            <p class="description">
-                Multidisciplinary technology professional with 20+ years of experience bridging blockchain innovation, 
-                IT solutions, creative media production, and digital design. From DeFi consulting to photography, 
-                I transform complex challenges into elegant solutions.
-            </p>
-            <div class="cta-buttons">
-                <a href="#services" class="btn btn-primary">Explore Services</a>
-                <a href="#contact" class="btn btn-secondary">Get in Touch</a>
-            </div>
-        </div>
-    </section>
+    <p class="hero-desc">
+      Multidisciplinary tech professional. 20+ years bridging blockchain innovation, 
+      IT infrastructure, creative media, and digital design. 
+      Born in Sydney. Built in Algarve. Operating at the edge.
+    </p>
+    <div class="hero-badges">
+      <span class="badge">DeFi Consultant</span>
+      <span class="badge">IT Specialist</span>
+      <span class="badge">Mobile Technician</span>
+      <span class="badge">Photographer</span>
+      <span class="badge">Web Designer</span>
+      <span class="badge">Music Producer</span>
+      <span class="badge">Blockchain Expert</span>
+      <span class="badge">891A Garage</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#services" class="btn-primary">Explore Services</a>
+      <a href="#contact" class="btn-outline">Get in Touch</a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span>SCROLL</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
 
-    <!-- About Section -->
-    <section id="about">
-        <h2 class="section-title">About Me</h2>
-        <p class="section-subtitle">
-            A unique blend of technical expertise and creative vision
-        </p>
-        
-        <div class="services-grid" style="grid-template-columns: 1fr;">
-            <div class="service-card reveal">
-                <p style="font-size: 1.1rem; line-height: 1.8; color: var(--text-secondary);">
-                    Born in Sydney to Portuguese immigrant parents, I relocated to the Algarve at age 5 and was raised 
-                    alongside my grandparents in an agricultural environment. This early exposure to diverse work fostered 
-                    a strong work ethic and adaptability that defines my professional approach today.
-                </p>
-                <p style="font-size: 1.1rem; line-height: 1.8; color: var(--text-secondary); margin-top: 1rem;">
-                    My passion for technology began with childhood fascinations with LEGO architecture and disassembling RC cars 
-                    to repurpose their motors for creative inventions. My first Game Boy ignited a deep love for technological 
-                    innovation, which was amplified when I received my first PC as a teenager.
-                </p>
-                <p style="font-size: 1.1rem; line-height: 1.8; color: var(--text-secondary); margin-top: 1rem;">
-                    After establishing myself in the IT field, I expanded into image editing, 3D software, and discovered 
-                    photography and videography. Purchasing my first DSLR camera launched a dedicated journey into visual 
-                    storytelling, leading to freelance work with diverse Algarve businesses and music video production for 
-                    local and international artists.
-                </p>
-                <p style="font-size: 1.1rem; line-height: 1.8; color: var(--text-secondary); margin-top: 1rem;">
-                    Today, I continue selective freelance projects that challenge my creative capabilities while exploring 
-                    emerging technologies in blockchain and DeFi. As a <strong>20+ year classical and electric guitar player</strong>, 
-                    I bring the same dedication to music production, creating original compositions across multiple genres.
-                </p>
-            </div>
-        </div>
-    </section>
-    
-    <!-- Services Section -->
-    <section id="services">
-        <h2 class="section-title">Core Services</h2>
-        <p class="section-subtitle">
-            Comprehensive solutions across technology, design, and creative domains
-        </p>
-        
-        <div class="services-grid">
-            <!-- Blockchain Services -->
-            <div class="service-card reveal">
-                <div class="service-icon">⛓️</div>
-                <h3>Blockchain & DeFi</h3>
-                <p>Specialized consulting for decentralized finance and blockchain integration</p>
-                <ul class="service-list">
-                    <li>DeFi Strategy & Tokenomics</li>
-                    <li>Node Setup & Management</li>
-                    <li>Custom BaaS Solutions</li>
-                    <li>Wallet Configuration</li>
-                    <li>Blockchain Payment Systems</li>
-                </ul>
-            </div>
-            
-            <!-- IT Services -->
-            <div class="service-card reveal">
-                <div class="service-icon">💻</div>
-                <h3>IT Solutions</h3>
-                <p>Complete IT infrastructure and support for individuals and businesses</p>
-                <ul class="service-list">
-                    <li>IT Consulting & Strategy</li>
-                    <li>PC & Laptop Repair</li>
-                    <li>Network Configuration</li>
-                    <li>AI Business Integration</li>
-                    <li>Home Service Repairs</li>
-                </ul>
-            </div>
-            
-            <!-- Mobile Services -->
-            <div class="service-card reveal">
-                <div class="service-icon">📱</div>
-                <h3>Mobile Technology</h3>
-                <p>Expert repair and configuration for all mobile devices</p>
-                <ul class="service-list">
-                    <li>Android & iPhone Repair</li>
-                    <li>Tablet Services</li>
-                    <li>Device Setup & Configuration</li>
-                    <li>Business Mobile Solutions</li>
-                    <li>Performance Optimization</li>
-                </ul>
-            </div>
-            
-            <!-- Photography & Media -->
-            <div class="service-card reveal">
-                <div class="service-icon">📸</div>
-                <h3>Photography & Media</h3>
-                <p>Professional photo and video production for all occasions</p>
-                <ul class="service-list">
-                    <li>Event & Wedding Photography</li>
-                    <li>Video Production & Editing</li>
-                    <li>Commercial Photography</li>
-                    <li>Media Content Creation</li>
-                    <li>Digital Marketing Content</li>
-                </ul>
-            </div>
-            
-            <!-- Design Services -->
-            <div class="service-card reveal">
-                <div class="service-icon">🎨</div>
-                <h3>Design & Web</h3>
-                <p>Creative design solutions from branding to web development</p>
-                <ul class="service-list">
-                    <li>Branding & Identity Design</li>
-                    <li>Web Design & Development</li>
-                    <li>Graphic Design</li>
-                    <li>Landing Pages for Business</li>
-                    <li>Social Media Design</li>
-                </ul>
-            </div>
-            
-            <!-- Craft Services -->
-            <div class="service-card reveal">
-                <div class="service-icon">🔧</div>
-                <h3>Craft & Handyman</h3>
-                <p>Skilled craftsmanship and repair services</p>
-                <ul class="service-list">
-                    <li>Carpentry & Furniture Assembly</li>
-                    <li>Painting & Drywall</li>
-                    <li>Electrical Work</li>
-                    <li>Welding Services</li>
-                    <li>General Repairs</li>
-                </ul>
-            </div>
-            
-            <!-- Bike Repair -->
-            <div class="service-card reveal">
-                <div class="service-icon">🚲</div>
-                <h3>Bike Mechanics</h3>
-                <p>891A Garage - Professional bicycle and moped repair</p>
-                <ul class="service-list">
-                    <li>Bicycle Repair & Maintenance</li>
-                    <li>Moped Mechanics</li>
-                    <li>Parts Replacement</li>
-                    <li>Performance Tuning</li>
-                    <li>Personalized Service</li>
-                </ul>
-            </div>
-            
-            <!-- Music Services -->
-            <div class="service-card reveal">
-                <div class="service-icon">🎸</div>
-                <h3>Music & Sound</h3>
-                <p>20+ years of musical expertise and production</p>
-                <ul class="service-list">
-                    <li>Guitar Performance</li>
-                    <li>Music Production</li>
-                    <li>DAW & Mixing</li>
-                    <li>Original Soundtracks</li>
-                    <li>Multi-Instrument Sessions</li>
-                </ul>
-            </div>
-        </div>
-    </section>
-    
-    <!-- Skills Section -->
-    <section id="skills">
-        <h2 class="section-title">Technical Expertise</h2>
-        <p class="section-subtitle">
-            Diverse skill set spanning multiple technology domains
-        </p>
-        
-        <div class="skills-container">
-            <div class="skill-category reveal">
-                <h3>Blockchain & DeFi</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">Solidity</span>
-                    <span class="skill-tag">Ethereum</span>
-                    <span class="skill-tag">Solana</span>
-                    <span class="skill-tag">DeFi Protocols</span>
-                    <span class="skill-tag">Tokenomics</span>
-                    <span class="skill-tag">Hyperledger</span>
-                    <span class="skill-tag">AWS Blockchain</span>
-                </div>
-            </div>
-            
-            <div class="skill-category reveal">
-                <h3>Programming</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">Python</span>
-                    <span class="skill-tag">JavaScript</span>
-                    <span class="skill-tag">React</span>
-                    <span class="skill-tag">HTML/CSS</span>
-                    <span class="skill-tag">PHP</span>
-                    <span class="skill-tag">SQL</span>
-                    <span class="skill-tag">C++</span>
-                </div>
-            </div>
-            
-            <div class="skill-category reveal">
-                <h3>Design & Creative</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">Adobe Photoshop</span>
-                    <span class="skill-tag">Lightroom</span>
-                    <span class="skill-tag">Premiere Pro</span>
-                    <span class="skill-tag">DaVinci Resolve</span>
-                    <span class="skill-tag">Blender 3D</span>
-                    <span class="skill-tag">Illustrator</span>
-                </div>
-            </div>
-            
-            <div class="skill-category reveal">
-                <h3>Systems & Cloud</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">Linux</span>
-                    <span class="skill-tag">Windows</span>
-                    <span class="skill-tag">macOS</span>
-                    <span class="skill-tag">AWS</span>
-                    <span class="skill-tag">Google Cloud</span>
-                    <span class="skill-tag">Azure</span>
-                    <span class="skill-tag">Docker</span>
-                </div>
-            </div>
-            
-            <div class="skill-category reveal">
-                <h3>Hardware</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">PC Assembly</span>
-                    <span class="skill-tag">Mobile Repair</span>
-                    <span class="skill-tag">Network Infrastructure</span>
-                    <span class="skill-tag">POS Systems</span>
-                    <span class="skill-tag">Server Management</span>
-                </div>
-            </div>
-            
-            <div class="skill-category reveal">
-                <h3>Music Production</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">FL Studio</span>
-                    <span class="skill-tag">Reaper</span>
-                    <span class="skill-tag">Ableton</span>
-                    <span class="skill-tag">Sound Design</span>
-                    <span class="skill-tag">Mixing</span>
-                </div>
-            </div>
-        </div>
-    </section>
-    
-    <!-- Experience Timeline -->
-    <section id="experience">
-        <h2 class="section-title">Professional Journey</h2>
-        <p class="section-subtitle">
-            Two decades of diverse experience across technology and creative industries
-        </p>
-        
-        <div class="timeline">
-            <div class="timeline-item reveal">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                    <div class="timeline-date">JAN 2025 - PRESENT</div>
-                    <div class="timeline-title">Blockchain & DeFi Consultant</div>
-                    <div class="timeline-company">Freelance</div>
-                    <p>Leading blockchain consulting initiatives with focus on DeFi strategies, node management, and custom BaaS solutions for SMEs in the Algarve region.</p>
-                </div>
-            </div>
-            
-            <div class="timeline-item reveal">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                    <div class="timeline-date">JUN 2024 - JUL 2025</div>
-                    <div class="timeline-title">Tech Expert</div>
-                    <div class="timeline-company">Worten Mobile (Sonae Group)</div>
-                    <p>Achieved record-breaking mobile repair performance, contributing to national record. Provided expert technical service for smartphones and accessories.</p>
-                </div>
-            </div>
-            
-            <div class="timeline-item reveal">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                    <div class="timeline-date">SEP 2022 - PRESENT</div>
-                    <div class="timeline-title">IT Solutions Specialist</div>
-                    <div class="timeline-company">Freelance</div>
-                    <p>Comprehensive IT support including hardware repair, network configuration, and POS systems for local businesses and families.</p>
-                </div>
-            </div>
-            
-            <div class="timeline-item reveal">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                    <div class="timeline-date">DEC 2018 - PRESENT</div>
-                    <div class="timeline-title">Photographer & Videographer</div>
-                    <div class="timeline-company">Freelance</div>
-                    <p>Professional photography and video production for weddings, events, musicians, and commercial clients. Social media management and digital content creation.</p>
-                </div>
-            </div>
-            
-            <div class="timeline-item reveal">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                    <div class="timeline-date">MAR 2021 - AUG 2022</div>
-                    <div class="timeline-title">Technical Support Specialist</div>
-                    <div class="timeline-company">Vodafone - Tekkei</div>
-                    <p>In-store and remote technical assistance for Android and iOS devices. Hardware and software troubleshooting with exceptional customer service.</p>
-                </div>
-            </div>
-            
-            <div class="timeline-item reveal">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                    <div class="timeline-date">AUG 2016 - JUL 2017</div>
-                    <div class="timeline-title">IT Technician</div>
-                    <div class="timeline-company">PC Clinic</div>
-                    <p>Complete IT services including hardware diagnostics, Apple device repair, network configuration, and security solutions.</p>
-                </div>
-            </div>
+<!-- ABOUT -->
+<section class="section bg-alt" id="about">
+  <div class="section-header reveal">
+    <span class="section-num">01</span>
+    <h2 class="section-title">About</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-bio reveal">
+      <p>Born in <strong>Sydney, Australia</strong>, son of Portuguese immigrants. At age 5 I relocated to the <strong>Algarve, Portugal</strong>, raised by my grandparents on agricultural land — learning early the discipline of diverse work and self-reliance.</p>
+      <p>Technology was my first love. From LEGO architecture to dismantling RC cars and repurposing motors with phone batteries — then a <strong>Game Boy ignited a deeper obsession</strong> with technological innovation. My first PC opened new ambitions and shaped my entire educational path.</p>
+      <p>After establishing myself in IT, I expanded into 3D software and image editing, then discovered <strong>photography and videography</strong> via YouTube and Instagram in 2010. My first DSLR launched a freelance career serving Algarve businesses, producing music videos for local and international artists.</p>
+      <p>Today I blend <strong>blockchain consulting</strong>, advanced IT support, creative media production, and digital design — bringing a uniquely diverse toolkit to every challenge. A <strong>20+ year guitarist</strong>, I also produce original music across multiple DAWs and instruments.</p>
+      <p style="margin-top:1.5rem;"><strong>AUS · PT dual national</strong> — versatile, driven, always learning.</p>
+    </div>
+    <div class="about-stats reveal">
+      <div class="stat-card">
+        <div class="stat-num">20+</div>
+        <div class="stat-label">Years in Tech</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">8</div>
+        <div class="stat-label">Service Domains</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">5</div>
+        <div class="stat-label">Languages</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Drive to Build</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">12+</div>
+        <div class="stat-label">Programming Tools</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">AU·PT</div>
+        <div class="stat-label">Dual Nationality</div>
+      </div>
+    </div>
+  </div>
+</section>
 
-            <div class="timeline-item reveal">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                    <div class="timeline-date">JUL 2015 - JUL 2016</div>
-                    <div class="timeline-title">Mobile Care Technician</div>
-                    <div class="timeline-company">Samsung / Phonehouse</div>
-                    <p>Authorized manufacturer repairs, diagnostics, software updates, and comprehensive mobile device services.</p>
-                </div>
-            </div>
+<div class="hud-sep"><div class="hud-sep-line"></div><span class="hud-sep-label">// CORE SERVICES TRANSMISSION</span><div class="hud-sep-line"></div></div>
 
-            <div class="timeline-item reveal">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                    <div class="timeline-date">SEP 2013 - MAR 2014</div>
-                    <div class="timeline-title">Store Manager</div>
-                    <div class="timeline-company">ALDI</div>
-                    <p>Team leadership, inventory management, and complete store operations oversight.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-    
-    <!-- Contact Section -->
-    <section id="contact">
-        <h2 class="section-title">Let's Connect</h2>
-        <p class="section-subtitle">
-            Ready to collaborate? Reach out through any platform
-        </p>
-        
-        <div class="contact-grid">
-            <div class="contact-card reveal">
-                <div class="contact-icon">💼</div>
-                <h3>LinkedIn</h3>
-                <a href="https://linkedin.com/in/William-belchior" target="_blank">@William-belchior</a>
-            </div>
-            
-            <div class="contact-card reveal">
-                <div class="contact-icon">📧</div>
-                <h3>Email</h3>
-                <a href="mailto:contact@williambelchior.com">contact@williambelchior.com</a>
-            </div>
-            
-            <div class="contact-card reveal">
-                <div class="contact-icon">📍</div>
-                <h3>Location</h3>
-                <p>Faro, Algarve<br>Portugal</p>
-            </div>
-            
-            <div class="contact-card reveal">
-                <div class="contact-icon">🎬</div>
-                <h3>YouTube</h3>
-                <a href="https://youtube.com/@891Agarage" target="_blank">Projects & Crafts</a>
-            </div>
-        </div>
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="section-header reveal">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Core Services</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">⛓</div>
+      <div class="service-name">Blockchain & DeFi</div>
+      <div class="service-desc">Full-spectrum blockchain consulting for DeFi strategies, tokenomics, node infrastructure and enterprise solutions.</div>
+      <ul class="service-list">
+        <li>DeFi Strategy & Tokenomics Advisory</li>
+        <li>Ethereum & Solana Node Management</li>
+        <li>Custom BaaS (Hyperledger / AWS)</li>
+        <li>Yield Farming & Liquidity Pools</li>
+        <li>Wallet Setup & Security</li>
+        <li>Blockchain Payment Systems</li>
+        <li>Supply Chain Blockchain Integration</li>
+      </ul>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">💻</div>
+      <div class="service-name">IT Solutions</div>
+      <div class="service-desc">Complete IT consulting, repair, and infrastructure services for families, SMEs, and startups.</div>
+      <ul class="service-list">
+        <li>IT Consulting & Strategy</li>
+        <li>PC & Laptop Repair / Maintenance</li>
+        <li>Network Setup & Troubleshooting</li>
+        <li>AI Business Integration</li>
+        <li>POS System Installation</li>
+        <li>Home Service Repairs</li>
+        <li>Web Design & Landing Pages</li>
+      </ul>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">📱</div>
+      <div class="service-name">Mobile Technology</div>
+      <div class="service-desc">Tekkies-grade specialists in mobile tech. Repair and setup for all Android & iOS devices.</div>
+      <ul class="service-list">
+        <li>Android & iPhone Repair</li>
+        <li>Tablet Repair & Configuration</li>
+        <li>Initial Device Setup</li>
+        <li>Business Mobile Solutions</li>
+        <li>Software Troubleshooting</li>
+        <li>Performance Optimization</li>
+      </ul>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">📷</div>
+      <div class="service-name">Photography & Media</div>
+      <div class="service-desc">Professional photography, video production, and full-service media content creation.</div>
+      <ul class="service-list">
+        <li>Event & Wedding Photography</li>
+        <li>Commercial Photography</li>
+        <li>Video Production & Direction</li>
+        <li>Adobe Suite Post-Production</li>
+        <li>Music Video Production</li>
+        <li>Digital Marketing Content</li>
+      </ul>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🎨</div>
+      <div class="service-name">Design & Branding</div>
+      <div class="service-desc">Strategic branding, web design, graphic design, and visual production for modern businesses.</div>
+      <ul class="service-list">
+        <li>Brand Identity & Logo Design</li>
+        <li>Web Design & Development</li>
+        <li>Graphic Design</li>
+        <li>Social Media Design</li>
+        <li>UI/UX Design</li>
+        <li>3D Visualization (Blender / UE5)</li>
+      </ul>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🔧</div>
+      <div class="service-name">Craft & Handyman</div>
+      <div class="service-desc">Skilled hands-on services — from carpentry to electrical, welding to drywall.</div>
+      <ul class="service-list">
+        <li>Carpentry & Furniture Assembly</li>
+        <li>Painting & Surface Finishing</li>
+        <li>Appliance Installation</li>
+        <li>Drywall Repair & Remodeling</li>
+        <li>Electrical Work</li>
+        <li>Welding Services</li>
+      </ul>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🚲</div>
+      <div class="service-name">891A Garage</div>
+      <div class="service-desc">Personal garage offering moped and bicycle mechanics with friendly, personalized service.</div>
+      <ul class="service-list">
+        <li>Bicycle Repair & Maintenance</li>
+        <li>Moped Mechanics</li>
+        <li>Parts Replacement & Sourcing</li>
+        <li>Performance Tuning</li>
+        <li>Personalized Attention</li>
+      </ul>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🎸</div>
+      <div class="service-name">Music & Sound</div>
+      <div class="service-desc">20+ years of guitar mastery, multi-instrument performance, and professional music production.</div>
+      <ul class="service-list">
+        <li>Classical & Electric Guitar</li>
+        <li>Music Production (FL / Reaper / Ableton)</li>
+        <li>DAW Mixing & Mastering</li>
+        <li>Original Soundtrack Creation</li>
+        <li>Drums, Bass & Multi-Instrument</li>
+        <li>Sound Design</li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-        <!-- Additional Social Links -->
-        <div style="margin-top: 4rem; text-align: center;">
-            <h3 style="font-size: 1.5rem; margin-bottom: 2rem; font-family: 'Playfair Display', serif;">Find Me Online</h3>
-            <div class="skills-container" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
-                <div class="skill-category reveal" style="padding: 1.5rem;">
-                    <h3 style="font-size: 1.2rem; margin-bottom: 1rem;">Social Media</h3>
-                    <div style="display: flex; flex-direction: column; gap: 0.5rem;">
-                        <a href="https://twitter.com/WilliamBelch84" target="_blank" style="color: var(--accent-1); text-decoration: none;">𝕏 @WilliamBelch84</a>
-                        <a href="https://instagram.com/william__belchior" target="_blank" style="color: var(--accent-1); text-decoration: none;">📷 @william__belchior</a>
-                        <a href="https://instagram.com/W.E.B.G" target="_blank" style="color: var(--accent-1); text-decoration: none;">🎨 @W.E.B.G</a>
-                    </div>
-                </div>
-                
-                <div class="skill-category reveal" style="padding: 1.5rem;">
-                    <h3 style="font-size: 1.2rem; margin-bottom: 1rem;">YouTube Channels</h3>
-                    <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9rem;">
-                        <a href="https://youtube.com/@891Agarage" target="_blank" style="color: var(--accent-1); text-decoration: none;">Projects & Crafts</a>
-                        <a href="https://youtube.com/@AferixCore" target="_blank" style="color: var(--accent-1); text-decoration: none;">DeFi & Blockchain</a>
-                        <a href="https://youtube.com/@TheSiliconDragon" target="_blank" style="color: var(--accent-1); text-decoration: none;">Technology</a>
-                        <a href="https://youtube.com/@_PLY_" target="_blank" style="color: var(--accent-1); text-decoration: none;">Music</a>
-                    </div>
-                </div>
-                
-                <div class="skill-category reveal" style="padding: 1.5rem;">
-                    <h3 style="font-size: 1.2rem; margin-bottom: 1rem;">Blogs & NFTs</h3>
-                    <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9rem;">
-                        <a href="https://blockboosttech.blogspot.com" target="_blank" style="color: var(--accent-1); text-decoration: none;">Tech Blog</a>
-                        <a href="https://webg-designs.blogspot.com" target="_blank" style="color: var(--accent-1); text-decoration: none;">Art & Design</a>
-                        <a href="https://mintable.app/u/webg" target="_blank" style="color: var(--accent-1); text-decoration: none;">NFT Portfolio</a>
-                    </div>
-                </div>
-            </div>
+<div class="hud-sep"><div class="hud-sep-line"></div><span class="hud-sep-label">// TECHNICAL MATRIX</span><div class="hud-sep-line"></div></div>
+
+<!-- SKILLS -->
+<section class="section bg-alt" id="skills">
+  <div class="section-header reveal">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Technical Skills</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-block reveal">
+      <div class="skill-block-title">⛓ Blockchain & DeFi</div>
+      <div class="tags">
+        <span class="tag">Solidity</span><span class="tag">Ethereum</span><span class="tag">Solana</span>
+        <span class="tag">DeFi Protocols</span><span class="tag">Tokenomics</span><span class="tag">Hyperledger</span>
+        <span class="tag">AWS Blockchain</span><span class="tag">Node Management</span><span class="tag">Smart Contracts</span>
+        <span class="tag">Yield Farming</span><span class="tag">Wallet Setup</span>
+      </div>
+    </div>
+    <div class="skill-block reveal">
+      <div class="skill-block-title">🤖 AI & LLMs</div>
+      <div class="tags">
+        <span class="tag">LM Studio</span><span class="tag">Claude</span><span class="tag">GPT-4</span>
+        <span class="tag">Gemini</span><span class="tag">Perplexity</span><span class="tag">DeepSeek</span>
+        <span class="tag">Llama</span><span class="tag">n8n Automation</span><span class="tag">Machine Learning</span>
+        <span class="tag">Google Antigravity</span><span class="tag">OpenClawd</span>
+      </div>
+    </div>
+    <div class="skill-block reveal">
+      <div class="skill-block-title">💻 Programming</div>
+      <div class="tags">
+        <span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">React</span>
+        <span class="tag">HTML / CSS</span><span class="tag">PHP</span><span class="tag">SQL</span>
+        <span class="tag">C++</span><span class="tag">Ruby</span><span class="tag">Solidity</span>
+        <span class="tag">Visual Basic</span><span class="tag">Pascal</span>
+      </div>
+    </div>
+    <div class="skill-block reveal">
+      <div class="skill-block-title">🎨 Design & Creative</div>
+      <div class="tags">
+        <span class="tag">Adobe Photoshop</span><span class="tag">Lightroom</span><span class="tag">Premiere Pro</span>
+        <span class="tag">Illustrator</span><span class="tag">DaVinci Resolve</span><span class="tag">Blender 3D</span>
+        <span class="tag">Unreal Engine 5</span><span class="tag">GIMP</span><span class="tag">Canva</span><span class="tag">Luminar</span>
+      </div>
+    </div>
+    <div class="skill-block reveal">
+      <div class="skill-block-title">☁ Systems & Cloud</div>
+      <div class="tags">
+        <span class="tag">Linux OS</span><span class="tag">Windows OS</span><span class="tag">macOS</span>
+        <span class="tag">AWS</span><span class="tag">Google Cloud</span><span class="tag">Microsoft Azure</span>
+        <span class="tag">Docker</span><span class="tag">GitHub</span><span class="tag">VS Code</span><span class="tag">WordPress</span>
+      </div>
+    </div>
+    <div class="skill-block reveal">
+      <div class="skill-block-title">🔊 Music Production</div>
+      <div class="tags">
+        <span class="tag">FL Studio</span><span class="tag">Reaper</span><span class="tag">Ableton</span>
+        <span class="tag">OBS</span><span class="tag">DAW Mixing</span><span class="tag">Sound Design</span>
+        <span class="tag">Electric Guitar</span><span class="tag">Classical Guitar</span><span class="tag">Drums</span><span class="tag">Bass</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hud-sep"><div class="hud-sep-line"></div><span class="hud-sep-label">// PROFESSIONAL HISTORY LOG</span><div class="hud-sep-line"></div></div>
+
+<!-- EXPERIENCE -->
+<section class="section" id="experience">
+  <div class="section-header reveal">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Experience</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">JAN 2025 — PRESENT</div>
+      <div class="timeline-role">Blockchain | DeFi | IT & Financial Consultant</div>
+      <div class="timeline-company">Freelance — Faro, Portugal</div>
+      <div class="timeline-desc">Full-stack blockchain consulting: DeFi strategies, node setup and management for Ethereum & Solana, custom BaaS solutions (Hyperledger / AWS), yield farming, liquidity pool guidance, wallet configuration, AI business integration, IT solutions for families and SMEs, landing pages and social media strategy.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">JUN 2024 — JUL 2025</div>
+      <div class="timeline-role">Tech Expert — Mobile & Electronics</div>
+      <div class="timeline-company">Worten Mobile | Worten Resolve (Sonae Group) — Forum Algarve, Faro</div>
+      <div class="timeline-desc">Broke national record for mobile repairs in Portugal — my contribution was pivotal. Specialist in smartphones, smartwatches, accessories. Consistently exceeded company goals. Expert-level diagnostics and repair for both Android and iPhone devices. Highest customer satisfaction ratings in region.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">SEP 2022 — PRESENT</div>
+      <div class="timeline-role">IT Solutions Specialist | Mobile Technician</div>
+      <div class="timeline-company">Freelance — Faro, Portugal</div>
+      <div class="timeline-desc">PC, laptop, network, printer and storage repair and installation. Android & iOS device repair. POS system setup and configuration. Windows, Linux, macOS, Android ARM systems support. On-site home service and remote technical assistance for businesses and families.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">DEC 2018 — PRESENT</div>
+      <div class="timeline-role">Photographer | Videographer | Video Editor</div>
+      <div class="timeline-company">Freelance — Faro, Portugal</div>
+      <div class="timeline-desc">Weddings, events, digital marketing and advertising photography. Adobe Lightroom / Photoshop post-production. Music video production for local and international artists. Premiere Pro and DaVinci Resolve editing. Social media creation and management for businesses.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">MAR 2021 — AUG 2022</div>
+      <div class="timeline-role">Tekkei — Technical Support Specialist</div>
+      <div class="timeline-company">Vodafone — Algarve, Portugal</div>
+      <div class="timeline-desc">In-store and remote technical assistance for Android and iOS devices. Software installation, configuration, and troubleshooting. On-site client support including contingency kit installation and hardware/software problem resolution.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">AUG 2020 — FEB 2021</div>
+      <div class="timeline-role">IT Technician | Digital & Media Designer | Social Media Manager</div>
+      <div class="timeline-company">SFSYS Computing Systems — Faro, Portugal</div>
+      <div class="timeline-desc">IT infrastructure, digital design and branding for corporate clients, social media strategy and content management, web solutions and digital marketing campaigns.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">2019 — 2021</div>
+      <div class="timeline-role">Media Creator | Photographer | Videographer</div>
+      <div class="timeline-company">Lens Motion / Vintage Studios / Queres Viajar Comigo</div>
+      <div class="timeline-desc">Photography and video production for musicians, real estate, events and weddings. Travel photography and media content creation across multiple brands and projects.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">APR 2019 — JUN 2019</div>
+      <div class="timeline-role">Survey Technician</div>
+      <div class="timeline-company">Round B Group — Briançon, France</div>
+      <div class="timeline-desc">Fiber optic implementation data collection project for SFR France. Tablet-based survey software operation. Multi-phase project data processing and analysis.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">OCT 2017 — DEC 2018</div>
+      <div class="timeline-role">Mobile Technician</div>
+      <div class="timeline-company">I-Smart — Loulé, Portugal</div>
+      <div class="timeline-desc">Android and iOS repair, software troubleshooting, electronic equipment sales and customer service.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">AUG 2016 — JUL 2017</div>
+      <div class="timeline-role">IT Technician</div>
+      <div class="timeline-company">PC Clinic — Faro, Portugal</div>
+      <div class="timeline-desc">Hardware/software diagnostics, Apple device repair, system upgrades, OS installation (Windows / Linux / macOS), data backup & recovery, network setup, security vulnerability assessment.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">JUL 2015 — JUL 2016</div>
+      <div class="timeline-role">Mobile Care Technician</div>
+      <div class="timeline-company">Samsung / Phonehouse — Faro, Portugal</div>
+      <div class="timeline-desc">Authorized Samsung manufacturer repairs. Diagnostics, software updates, factory resets, battery testing, accessories, device configuration and display maintenance.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">SEP 2013 — MAR 2014</div>
+      <div class="timeline-role">Store Manager</div>
+      <div class="timeline-company">ALDI — Faro, Portugal</div>
+      <div class="timeline-desc">Led and motivated retail team, managed work schedules, inventory and orders. Achieved store objectives. Full store operational responsibility in absence of Head Shop.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">NOV 2009 — SEP 2013</div>
+      <div class="timeline-role">Security Guard</div>
+      <div class="timeline-company">2045 Security Company — Faro, Portugal</div>
+      <div class="timeline-desc">Protection and safety of entities, access control, inspections, building rounds and equipment monitoring.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">2006–2009 (Seasonal)</div>
+      <div class="timeline-role">Handling Operator</div>
+      <div class="timeline-company">Portway Handling de Portugal S.A. — Faro Airport</div>
+      <div class="timeline-desc">Aircraft loading/unloading, container transport, luggage control, disabled passenger assistance, ground support equipment and aircraft towing operations.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">APR 2006 — FEB 2007</div>
+      <div class="timeline-role">IT Technician</div>
+      <div class="timeline-company">AlgarJogos — Faro, Portugal</div>
+      <div class="timeline-desc">Maintenance and repair of computers, video game systems and arcade machines.</div>
+    </div>
+  </div>
+</section>
+
+<div class="hud-sep"><div class="hud-sep-line"></div><span class="hud-sep-label">// EDUCATION & CERTIFICATION RECORDS</span><div class="hud-sep-line"></div></div>
+
+<!-- EDUCATION -->
+<section class="section bg-alt" id="education">
+  <div class="section-header reveal">
+    <span class="section-num">05</span>
+    <h2 class="section-title">Education & Certifications</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="edu-grid">
+    <div class="edu-card reveal">
+      <div class="edu-year">NOV 2021 — ONGOING</div>
+      <div class="edu-title">Google Project Manager</div>
+      <div class="edu-inst">Google Certification</div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-year">DEC 2008 — JUL 2009</div>
+      <div class="edu-title">IT Essentials: PC Hardware & Software — EQF Level 6</div>
+      <div class="edu-inst">Cisco Networking Academy — Faro, Portugal</div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-year">SEP 2010 — JUL 2012</div>
+      <div class="edu-title">College Education</div>
+      <div class="edu-inst">Escola Poeta Emiliano da Costa — Faro, Portugal</div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-year">SEP 1999 — JUL 2001</div>
+      <div class="edu-title">High School Diploma</div>
+      <div class="edu-inst">Escola José Belchior Viegas — São Brás de Alportel</div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-year">AGO 2000 — AGO 2001</div>
+      <div class="edu-title">Commercial Professional Certificate — EQF Level 5</div>
+      <div class="edu-inst">Colégio José Belchior Viegas — São Brás de Alportel</div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-year">JAN 2015 — MAY 2015</div>
+      <div class="edu-title">Events Organization & Entrepreneurship</div>
+      <div class="edu-inst">IEFP Portugal</div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-year">DEZ 2015 — APR 2015</div>
+      <div class="edu-title">Organization of Tourist Events — Level 2</div>
+      <div class="edu-inst">IEFP Portugal</div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-year">SEP 1995 — JUN 1999</div>
+      <div class="edu-title">Preparatory School</div>
+      <div class="edu-inst">EB23 Escola Poeta Bernardo de Passos — São Brás de Alportel</div>
+    </div>
+  </div>
+
+  <div style="margin-top:4rem;" class="reveal">
+    <div class="section-header" style="margin-bottom:2rem;">
+      <span class="section-num" style="font-size:0.6rem;">05.1</span>
+      <h3 style="font-family:var(--font-hud);font-size:1.1rem;color:var(--text-head);letter-spacing:0.1em;text-transform:uppercase;">Language Proficiency</h3>
+      <div class="section-line"></div>
+    </div>
+    <div class="lang-grid">
+      <div class="lang-card">
+        <div class="lang-name">PORTUGUESE</div>
+        <div class="lang-level">NATIVE · C2</div>
+        <div class="lang-bar"><div class="lang-fill" data-width="100%" style="width:0%"></div></div>
+      </div>
+      <div class="lang-card">
+        <div class="lang-name">ENGLISH</div>
+        <div class="lang-level">FLUENT · C1</div>
+        <div class="lang-bar"><div class="lang-fill" data-width="90%" style="width:0%"></div></div>
+      </div>
+      <div class="lang-card">
+        <div class="lang-name">SPANISH</div>
+        <div class="lang-level">GOOD · B1</div>
+        <div class="lang-bar"><div class="lang-fill" data-width="65%" style="width:0%"></div></div>
+      </div>
+      <div class="lang-card">
+        <div class="lang-name">FRENCH</div>
+        <div class="lang-level">BASIC · A2</div>
+        <div class="lang-bar"><div class="lang-fill" data-width="30%" style="width:0%"></div></div>
+      </div>
+      <div class="lang-card">
+        <div class="lang-name">GERMAN</div>
+        <div class="lang-level">BASIC · A2</div>
+        <div class="lang-bar"><div class="lang-fill" data-width="25%" style="width:0%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hud-sep"><div class="hud-sep-line"></div><span class="hud-sep-label">// ESTABLISH CONTACT</span><div class="hud-sep-line"></div></div>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="section-header reveal">
+    <span class="section-num">06</span>
+    <h2 class="section-title">Contact</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="contact-layout">
+    <div class="contact-info">
+      <div class="contact-item reveal">
+        <div class="contact-item-icon">📍</div>
+        <div>
+          <div class="contact-item-label">Location</div>
+          <div class="contact-item-value">São Brás de Alportel, Faro<br>Algarve, Portugal</div>
         </div>
-    </section>
-    
-    <!-- Footer -->
-    <footer>
-        <div class="social-links">
-            <a href="https://twitter.com/WilliamBelch84" target="_blank" title="Twitter/X">𝕏</a>
-            <a href="https://instagram.com/william__belchior" target="_blank" title="Instagram">📷</a>
-            <a href="https://linkedin.com/in/William-belchior" target="_blank" title="LinkedIn">💼</a>
-            <a href="https://github.com/williambelchior" target="_blank" title="GitHub">💻</a>
-            <a href="https://youtube.com/@891Agarage" target="_blank" title="YouTube">🎬</a>
+      </div>
+      <div class="contact-item reveal">
+        <div class="contact-item-icon">💼</div>
+        <div>
+          <div class="contact-item-label">LinkedIn</div>
+          <div class="contact-item-value"><a href="https://linkedin.com/in/William-belchior" target="_blank">@William-belchior</a></div>
         </div>
-        <p style="color: var(--text-secondary);">
-            © 2026 William Belchior. Multidisciplinary Tech Professional.
-        </p>
-        <p style="color: var(--text-secondary); margin-top: 0.5rem; font-size: 0.9rem;">
-            IT • Design • Media • Blockchain • Music
-        </p>
-    </footer>
-    
-    <script>
-        // Theme Toggle
-        function toggleTheme() {
-            const html = document.documentElement;
-            const currentTheme = html.getAttribute('data-theme');
-            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
-            html.setAttribute('data-theme', newTheme);
-            localStorage.setItem('theme', newTheme);
-        }
-        
-        // Load saved theme
-        const savedTheme = localStorage.getItem('theme') || 'dark';
-        document.documentElement.setAttribute('data-theme', savedTheme);
-        
-        // Scroll Reveal Animation
-        const revealElements = document.querySelectorAll('.reveal');
-        
-        const revealOnScroll = () => {
-            const windowHeight = window.innerHeight;
-            revealElements.forEach(element => {
-                const elementTop = element.getBoundingClientRect().top;
-                const revealPoint = 150;
-                
-                if (elementTop < windowHeight - revealPoint) {
-                    element.classList.add('active');
-                }
-            });
-        };
-        
-        window.addEventListener('scroll', revealOnScroll);
-        revealOnScroll(); // Initial check
-        
-        // Smooth Scroll
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-    </script>
+      </div>
+      <div class="contact-item reveal">
+        <div class="contact-item-icon">𝕏</div>
+        <div>
+          <div class="contact-item-label">Twitter / X</div>
+          <div class="contact-item-value"><a href="https://twitter.com/WilliamBelch84" target="_blank">@WilliamBelch84</a></div>
+        </div>
+      </div>
+      <div class="contact-item reveal">
+        <div class="contact-item-icon">📷</div>
+        <div>
+          <div class="contact-item-label">Instagram</div>
+          <div class="contact-item-value">
+            <a href="https://instagram.com/william__belchior" target="_blank">@william__belchior</a><br>
+            <a href="https://instagram.com/W.E.B.G" target="_blank">@W.E.B.G (Creative)</a>
+          </div>
+        </div>
+      </div>
+      <div class="contact-item reveal">
+        <div class="contact-item-icon">💻</div>
+        <div>
+          <div class="contact-item-label">GitHub</div>
+          <div class="contact-item-value"><a href="https://github.com/WilliamBelchior" target="_blank">github.com/WilliamBelchior</a></div>
+        </div>
+      </div>
+      <div class="contact-item reveal">
+        <div class="contact-item-icon">🖼</div>
+        <div>
+          <div class="contact-item-label">NFT / Web3</div>
+          <div class="contact-item-value">
+            <a href="https://mintable.app/u/webg" target="_blank">mintable.app/u/webg</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div style="font-family:var(--font-mono);font-size:0.65rem;color:var(--accent-hot);letter-spacing:0.2em;margin-bottom:1.2rem;">// MEDIA CHANNELS</div>
+      <div class="channels-grid">
+        <a href="https://youtube.com/@891Agarage" target="_blank" class="channel-card">
+          <div class="channel-type">🎬 YouTube</div>
+          <div class="channel-name">@891Agarage</div>
+          <div style="font-size:0.72rem;color:var(--text-muted);margin-top:0.2rem;">Projects & Crafts</div>
+        </a>
+        <a href="https://youtube.com/@AferixCore" target="_blank" class="channel-card">
+          <div class="channel-type">🎬 YouTube</div>
+          <div class="channel-name">@AferixCore</div>
+          <div style="font-size:0.72rem;color:var(--text-muted);margin-top:0.2rem;">DeFi & Blockchain</div>
+        </a>
+        <a href="https://youtube.com/@TheSiliconDragon" target="_blank" class="channel-card">
+          <div class="channel-type">🎬 YouTube</div>
+          <div class="channel-name">@TheSiliconDragon</div>
+          <div style="font-size:0.72rem;color:var(--text-muted);margin-top:0.2rem;">Technology</div>
+        </a>
+        <a href="https://youtube.com/@SwingTradeSyndicate" target="_blank" class="channel-card">
+          <div class="channel-type">🎬 YouTube</div>
+          <div class="channel-name">@SwingTradeSyndicate</div>
+          <div style="font-size:0.72rem;color:var(--text-muted);margin-top:0.2rem;">Trading & Finance</div>
+        </a>
+        <a href="https://youtube.com/@_PLY_" target="_blank" class="channel-card">
+          <div class="channel-type">🎬 YouTube</div>
+          <div class="channel-name">@_PLY_</div>
+          <div style="font-size:0.72rem;color:var(--text-muted);margin-top:0.2rem;">Music</div>
+        </a>
+        <a href="https://blockboosttech.blogspot.com" target="_blank" class="channel-card">
+          <div class="channel-type">📝 Blog</div>
+          <div class="channel-name">BlockBoost Tech</div>
+          <div style="font-size:0.72rem;color:var(--text-muted);margin-top:0.2rem;">Technology</div>
+        </a>
+        <a href="https://webg-designs.blogspot.com" target="_blank" class="channel-card">
+          <div class="channel-type">📝 Blog</div>
+          <div class="channel-name">WEBG Designs</div>
+          <div style="font-size:0.72rem;color:var(--text-muted);margin-top:0.2rem;">Art & Design</div>
+        </a>
+        <a href="https://opensea.io/_" target="_blank" class="channel-card">
+          <div class="channel-type">🖼 OpenSea</div>
+          <div class="channel-name">NFT Portfolio</div>
+          <div style="font-size:0.72rem;color:var(--text-muted);margin-top:0.2rem;">Web3 & NFTs</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">[ WB ] · WILLIAM BELCHIOR</div>
+  <div class="footer-links">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="footer-copy">© 2026 WILLIAM EDGAR BELCHIOR GAGO · IT · DESIGN · MEDIA · BLOCKCHAIN · AU · PT</div>
+</footer>
+
+<script>
+// Custom Cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove', e => {
+  mx=e.clientX; my=e.clientY;
+  cursor.style.left=mx+'px'; cursor.style.top=my+'px';
+});
+function animRing(){
+  rx+=(mx-rx)*0.12; ry+=(my-ry)*0.12;
+  ring.style.left=rx+'px'; ring.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+document.querySelectorAll('a,button,.service-card,.stat-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ ring.style.width='48px'; ring.style.height='48px'; ring.style.borderColor='var(--accent-hot)'; });
+  el.addEventListener('mouseleave',()=>{ ring.style.width='32px'; ring.style.height='32px'; ring.style.borderColor='var(--ice-mid)'; });
+});
+
+// Progress Bar
+const bar = document.getElementById('progressBar');
+window.addEventListener('scroll',()=>{
+  const pct = (window.scrollY/(document.body.scrollHeight-window.innerHeight))*100;
+  bar.style.width = pct+'%';
+});
+
+// Theme Toggle
+function toggleTheme(){
+  const t=document.documentElement.getAttribute('data-theme');
+  document.documentElement.setAttribute('data-theme', t==='dark'?'light':'dark');
+  localStorage.setItem('wbTheme', t==='dark'?'light':'dark');
+}
+const saved=localStorage.getItem('wbTheme');
+if(saved) document.documentElement.setAttribute('data-theme',saved);
+
+// Scroll Reveal
+const obs = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){ e.target.classList.add('visible'); }
+  });
+},{threshold:0.1, rootMargin:'0px 0px -60px 0px'});
+document.querySelectorAll('.reveal,.timeline-item').forEach(el=>obs.observe(el));
+
+// Language bar animation
+const langObs = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.lang-fill').forEach(fill=>{
+        setTimeout(()=>{ fill.style.width=fill.getAttribute('data-width'); },200);
+      });
+    }
+  });
+},{threshold:0.3});
+document.querySelectorAll('.lang-grid').forEach(el=>langObs.observe(el));
+
+// Smooth scroll nav
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t) t.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+</script>
 </body>
 </html>
